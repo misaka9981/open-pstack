@@ -41,7 +41,7 @@ On Codex, when the mirror state row says not configured and it matters, ask whet
 2. Set the models. On Codex, run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a model sheet. The sheet applies to new sessions. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one. On Claude Code, the plugin ships its own sheet, so `/setup-pstack` reports it and stops. Change models there by editing `plugins/pstack/pstack-models.md` in the repository and updating the plugin.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 
-On Claude Code and Codex, a SessionStart hook adds a short instruction to each new session that routes non-trivial engineering work into `/poteto-mode`. Codex runs the hook only after the user trusts it. Most pstack skills can also load when a request matches their description. On Claude Code, `/blast-radius`, `/bro`, `/correct`, `/ketchup`, `/ketchup-video`, `/maintain-formal-verification-skill`, `/maintain-verification-skill`, `/poteto-help`, `/recall`, `/reframe`, `/reflect`, `/sharpen`, and `/teach` start only when the user types them. Codex ignores that flag and can load them on its own. The [README](https://github.com/misaka9981/open-pstack/blob/main/README.md) and [guide page 1](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md) have the details. The guide is written for Cursor's interface, but its ideas carry over. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
+On Claude Code and Codex, a SessionStart hook adds a short instruction to each new session that routes non-trivial engineering work into `/poteto-mode`. Codex runs the hook only after the user trusts it. Most pstack skills can also load when a request matches their description. On Claude Code, `/blast-radius`, `/bro`, `/correct`, `/ketchup`, `/ketchup-video`, `/maintain-formal-verification-skill`, `/maintain-verification-skill`, `/no-prose`, `/poteto-help`, `/recall`, `/reframe`, `/reflect`, `/sharpen`, and `/teach` start only when the user types them. Codex ignores that flag and can load them on its own. The [README](https://github.com/misaka9981/open-pstack/blob/main/README.md) and [guide page 1](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md) have the details. The guide is written for Cursor's interface, but its ideas carry over. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Pick a smaller budget or cheaper models: rerun `/setup-pstack` on Codex, or edit the shipped sheet on Claude Code. A role set to `auto` or `inherit-parent` runs on the parent session's model, which saves tokens when that model is cheaper. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
 
@@ -90,7 +90,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | Formally verify a race, invariant, or other property that tests rarely reach | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| Show how a product flow, protocol, or service moves between states as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`/statechart`](../statechart/SKILL.md) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/statechart`](../statechart/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
@@ -99,6 +99,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/no-prose`](../no-prose/SKILL.md) |
 | Find their way around pstack | `/poteto-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
@@ -110,6 +111,7 @@ Close calls:
 - `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `/figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
+- `/correct` starts from recurring agent mistakes and encodes fixes. `/no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Not in pstack:
 
@@ -142,7 +144,7 @@ Principles are one-rule skills that `/poteto-mode` reads and cites in its replie
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
 | A new model choice had no effect | The model sheet loads when a session starts. Start a new one. On Codex, sessions load the `AGENTS.md` block, so an edit to the sheet file alone waits for a `/setup-pstack` run. On Claude Code, the shipped `pstack-models.md` replaces `~/.claude/pstack-models.md`, so edit the shipped file and update the plugin. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
-| A skill didn't load on its own | A skill loads on its own only when the request matches its description, and on Claude Code `/blast-radius`, `/bro`, `/correct`, `/ketchup`, `/ketchup-video`, `/maintain-formal-verification-skill`, `/maintain-verification-skill`, `/poteto-help`, `/recall`, `/reframe`, `/reflect`, `/sharpen`, and `/teach` never do. Otherwise it loads when the user types it or when `/poteto-mode` runs it, and it doesn't run every skill. |
+| A skill didn't load on its own | A skill loads on its own only when the request matches its description, and on Claude Code `/blast-radius`, `/bro`, `/correct`, `/ketchup`, `/ketchup-video`, `/maintain-formal-verification-skill`, `/maintain-verification-skill`, `/no-prose`, `/poteto-help`, `/recall`, `/reframe`, `/reflect`, `/sharpen`, and `/teach` never do. Otherwise it loads when the user types it or when `/poteto-mode` runs it, and it doesn't run every skill. |
 | Parallel agents overwrote each other | Give each writer its own worktree. |
 | An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration. See [guide page 7](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |

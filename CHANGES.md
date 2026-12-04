@@ -2,6 +2,16 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.30.0 syncs to Cursor pstack 0.15.51, adds no-prose, and charts Lean 4 proofs
+
+Open Pstack 1.30.0 tracks Cursor pstack 0.15.51 at `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` (#98). It reviews three upstream commits after `9e278fe`. The catalog grows from 60 to 61 skills.
+
+**Lean 4 proofs.** `4d5593e` teaches `/statechart` to read a Lean 4 proof. `statechart FILE.lean THEOREM` writes a lemma chart, a proof tree in plain English, and a report of each unproven gap, failing step, native computation, and custom axiom. It needs Lean `v4.34.1` and installs it with mise when `LEAN_SYSROOT` and `PATH` lack it. `eb55343` tightens the skill text. The port takes both verbatim and keeps the skill model-invocable, as the 1.23.0 entry records.
+
+**No-prose.** `aa9d1df` adds `no-prose`. It lists the agent-facing prose in scope, deletes claims that code already enforces, turns the enforceable ones into types, lints, or tests, and keeps the rest only if it wins a blinded ablation. The port keeps `disable-model-invocation: true` because nothing routes to it by name, and its inventory names `.claude/rules/**` and `.claude/skills/**`. The `poteto-help` row and close call, the typed-only lists in `poteto-help` and `codex-tools.md`, the technical reference, and the repro test's user-only list follow.
+
+**Eval controls.** `aa9d1df` makes the Eval playbook preregister its checks, pair each variant with a control, grade deterministically before a judge, swap pairwise order, and run repeat trials. The port takes it with its `claude:opus@medium` dispatch agent and Claude Code transcript path. `poteto-help` gains the `reframe` and `no-prose` recipes.
+
 ## 1.29.1 moves the shipped sheet's Codex lanes back to Sol
 
 The shipped Claude Code sheet runs every Codex lane on `gpt-6.2-sol@high` again, because `gpt-6.2-astra@high` used too much quota. Astra stays available as a setup family.

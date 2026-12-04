@@ -59,7 +59,7 @@ The marketplace install is the normal user path. Direct links are only for testi
 ├── plugins/pstack/                   # the plugin itself
 │   ├── .claude-plugin/plugin.json    # Claude Code manifest
 │   ├── .codex-plugin/plugin.json     # Codex manifest (skills: ./skills/)
-│   ├── skills/                       # 60 skills shared by Claude Code and Codex
+│   ├── skills/                       # 61 skills shared by Claude Code and Codex
 │   │   ├── poteto-mode/references/{codex-tools,provider-dispatch}.md  # tool + provider routing
 │   │   └── poteto-mode/scripts/      # bun/bash/node tooling: watch-pr, runner, worktree-audit.sh
 │   ├── hooks/                        # SessionStart auto-fire: injects the poteto-mode mandate (the model sheet only on Claude Code)
@@ -109,7 +109,7 @@ Not declared as deps, but referenced in skill bodies:
 - **`gh` (GitHub CLI).** This is the default forge for every stack playbook and a system-level requirement of the standalone `babysit` skill. Install it with [`brew install gh`](https://cli.github.com) and authenticate with `gh auth login`. If Origin's `origin` CLI is installed and can resolve the repository, the stack playbooks use it instead. No playbook requires Graphite (`gt`).
 - **`bun`** — runs the vendored `skills/poteto-mode/scripts/` tooling (`watch-pr`, `runner`). Install via [`brew install oven-sh/bun/bun`](https://bun.sh). `bootstrap.ts` installs dependencies for `watch-pr`; the runner uses only Bun and Node built-ins, so it launches directly without an install/re-exec layer.
 - **Claude Code, Codex, and Grok Build CLIs** — the external runner uses the assigned subscribed CLI directly. Install and authenticate only the providers present in your model sheet. Same-provider work stays native; the runner refuses it.
-- **`mise`, `npm`, and the network.** Only `statechart` needs them. Its first TLC run installs TLC and Java with mise, about 305 MB. To render a chart as an image, the agent installs the `pele` npm package once, outside the repo. Set `TLA2TOOLS` and `JAVA` to use a TLC and Java that you already have. The command itself needs Node 22.18 or later, Bun 1.1.5 or later, or Deno 2.0 or later.
+- **`mise`, `npm`, and the network.** Only `statechart` needs them. Its first TLC run installs TLC and Java with mise, about 305 MB. A Lean 4 run uses Lean `v4.34.1` from `LEAN_SYSROOT` or `PATH`, and otherwise installs that version with mise. To render a chart as an image, the agent installs the `pele` npm package once, outside the repo. Set `TLA2TOOLS` and `JAVA` to use a TLC and Java that you already have. The command itself needs Node 22.18 or later, Bun 1.1.5 or later, or Deno 2.0 or later.
 - **`jq` and `rg` (ripgrep)** — only for `scripts/worktree-audit.sh` (the Worktree cleanup playbook). Without them the audit still runs but blanks its PR and LAST_CHAT columns, so it warns on stderr rather than returning a table that looks complete.
 
 No third-party plugins.
@@ -133,6 +133,7 @@ The table uses the short upstream names. Claude Code exposes each native skill w
 | `/automate-me` | draft your own personal -mode skill from recent transcripts |
 | `/reflect` | capture a long task's lessons as a skill edit (user-invoked only on Claude Code) |
 | `/correct` | make a mistake agents keep repeating in this repo impossible, enforced by architecture, types, lint, or tests before docs (user-invoked only on Claude Code) |
+| `/no-prose` | audit agent-facing prose, replace enforceable rules with code, types, lints, or tests, and prune the rest by blinded ablation (user-invoked only on Claude Code) |
 | `/tdd` | fix a bug by writing the failing test first, then the fix |
 | `/benchmark-checklist` | vet a benchmark, speedup, or regression you measured before you report or act on it |
 | `/typescript-best-practices` | ground type-system discipline in TypeScript syntax |
@@ -153,7 +154,7 @@ The table uses the short upstream names. Claude Code exposes each native skill w
 | `/maintain-verification-skill` | re-sync a drifted verification skill and its feature map (user-invoked only on Claude Code) |
 | `/create-formal-verification-skill` | formally verify one property that tests rarely reach and generate a project-local skill that rechecks it |
 | `/maintain-formal-verification-skill` | bring a formal verification back in line after the code it covers changed, and tell drift from bugs (user-invoked only on Claude Code) |
-| `/statechart` | draw how a product flow, protocol, or service moves between states as a Mermaid statechart checked against a TLA+ model, with the shortest path to each state that breaks a rule |
+| `/statechart` | draw a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap |
 | `/deslop` | deslop a diff before commit |
 | `/babysit` | monitor an open PR, fix CI/comments, keep it merge-ready |
 
