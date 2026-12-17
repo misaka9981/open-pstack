@@ -37,7 +37,7 @@ Setup also offers Astra. It stays outside the model matrix, so it never joins th
 
 | Family | Provider | Model | Selectable efforts |
 |---|---|---|---|
-| astra | codex | gpt-6.2-astra | low medium high xhigh |
+| astra | codex | gpt-6.3-astra | low medium high xhigh |
 
 Each selectable effort passed a one-turn runner probe from a Claude Code parent. That proves Codex accepts the effort, not the reasoning depth it applies.
 
