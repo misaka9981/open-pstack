@@ -10,7 +10,7 @@ open-pstack tracks [Cursor's pstack](https://github.com/cursor/plugins/tree/main
 | Path | `pstack/` |
 | Commit | `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` |
 | Upstream version | `0.15.51` |
-| open-pstack version | `1.30.0` |
+| open-pstack version | `1.30.1` |
 
 The table above is the current Cursor sync point. Open Pstack 1.30.0 imports the three commits after `9e278fe` through Cursor pstack 0.15.51. `4d5593e` teaches `statechart` to compile a Lean 4 proof into a lemma chart and a proof tree, and `eb55343` tightens its prose. `aa9d1df` adds `no-prose`, which audits agent-facing prose, moves enforceable rules into code and checks, and prunes the rest by blinded ablation. It also adds controls to the Eval playbook and a `reframe` recipe. `README-UPSTREAM.md` preserves the upstream pstack README verbatim. `CHANGES.md` and `NOTICE.md` describe the adaptations and provenance.
 
