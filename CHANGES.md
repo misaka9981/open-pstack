@@ -2,6 +2,10 @@
 
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.30.1 runs the shipped sheet's Codex lanes on Astra 6.3 at medium
+
+The shipped Claude Code sheet runs its arena runner, arena judge, and interrogate reviewer Codex lanes on `gpt-6.3-astra@medium` instead of `gpt-6.2-sol@high`. The Astra setup family moves from `gpt-6.2-astra` to `gpt-6.3-astra`. Sol stays the matrix family for first-run defaults.
+
 ## 1.30.0 syncs to Cursor pstack 0.15.51, adds no-prose, and charts Lean 4 proofs
 
 Open Pstack 1.30.0 tracks Cursor pstack 0.15.51 at `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` (#98). It reviews three upstream commits after `9e278fe`. The catalog grows from 60 to 61 skills.
